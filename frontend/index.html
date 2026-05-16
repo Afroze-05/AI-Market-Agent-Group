@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarketMind AI | Premium Startup Consultant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>MarketMind <span style="color: white;">AI</span></h2>
+            </div>
+            
+            <div class="search-history">
+                <input type="text" id="history-search" placeholder="Search ideas...">
+            </div>
+
+            <div id="history-list" class="history-list"></div>
+
+            <div class="sidebar-footer">
+                <button id="clear-history-btn" class="btn btn-danger" style="width: 100%;">
+                    <i class="fas fa-trash-alt"></i> Clear History
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="hero-section">
+                <h1>AI Startup <span class="highlight">Consultant</span></h1>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 3rem;">
+                    Get actionable strategies from 8 specialized AI agents.
+                </p>
+                
+                <div class="input-container">
+                    <textarea id="startup-idea" placeholder="Describe your startup idea..."></textarea>
+                    
+                    <div class="button-group">
+                        <button id="analyze-btn" class="btn btn-primary">
+                            <i class="fas fa-rocket"></i> Analyze Startup
+                        </button>
+                        <button id="regenerate-btn" class="btn btn-secondary hidden">
+                            <i class="fas fa-sync"></i> Regenerate Analysis
+                        </button>
+                        <button id="download-report-btn" class="btn btn-secondary hidden">
+                            <i class="fas fa-file-download"></i> Download Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FIX 1: Animated Loader -->
+            <div id="loading" class="loading-container hidden">
+                <div class="loader"></div>
+                <h3 style="margin-bottom: 2rem; color: var(--primary);">AI Agents Analyzing...</h3>
+                <div class="loading-steps">
+                    <div class="step" id="step-market"><i class="fas fa-chart-bar"></i> Market Research Researching...</div>
+                    <div class="step" id="step-competitor"><i class="fas fa-users-viewfinder"></i> Competitor Analysis...</div>
+                    <div class="step" id="step-psychology"><i class="fas fa-brain"></i> Customer Psychology...</div>
+                    <div class="step" id="step-risk"><i class="fas fa-exclamation-triangle"></i> Risk Assessment...</div>
+                    <div class="step" id="step-branding"><i class="fas fa-award"></i> Branding Strategy...</div>
+                    <div class="step" id="step-growth"><i class="fas fa-seedling"></i> Growth Plan...</div>
+                </div>
+            </div>
+
+            <!-- Analysis Results -->
+            <section id="results" class="results-section hidden">
+                <div class="results-grid">
+                    <div class="result-card glass blue">
+                        <h3><i class="fas fa-chart-line"></i> Market Analysis</h3>
+                        <div id="market-analysis" class="card-content"></div>
+                    </div>
+                    <div class="result-card glass red">
+                        <h3><i class="fas fa-users-viewfinder"></i> Competitor Insights</h3>
+                        <div id="competitor-insights" class="card-content"></div>
+                    </div>
+                    <div class="result-card glass purple">
+                        <h3><i class="fas fa-brain"></i> Customer Psychology</h3>
+                        <div id="customer-psychology" class="card-content"></div>
+                    </div>
+                    <div class="result-card glass orange">
+                        <h3><i class="fas fa-exclamation-triangle"></i> Risks & Warnings</h3>
+                        <div id="risk-analysis" class="card-content"></div>
+                    </div>
+                    <div class="result-card glass yellow">
+                        <h3><i class="fas fa-award"></i> Branding Suggestions</h3>
+                        <div id="branding-suggestions" class="card-content"></div>
+                    </div>
+                    <div class="result-card glass green">
+                        <h3><i class="fas fa-seedling"></i> Growth Opportunities</h3>
+                        <div id="growth-opportunities" class="card-content"></div>
+                    </div>
+                </div>
+
+                <!-- Workflow Section -->
+                <div class="workflow-section">
+                    <h2 style="text-align: center; color: var(--primary); margin-bottom: 2rem;">Business Launch Workflow</h2>
+                    <div id="business-workflow" class="workflow-container"></div>
+                </div>
+
+                <!-- References Section -->
+                <div class="references-section" style="margin-top: 6rem;">
+                    <h2 style="text-align: center; color: white; margin-bottom: 2rem;"><i class="fas fa-link"></i> Strategic References</h2>
+                    <div id="references-list" class="references-grid"></div>
+                </div>
+
+                <!-- Image Showcase -->
+                <div class="image-showcase">
+                    <h2 style="text-align: center; color: white;">AI Generated Brand Concept</h2>
+                    <div class="image-card">
+                        <div class="image-wrapper">
+                            <img id="brand-image" src="" alt="Brand Concept">
+                            <div id="image-placeholder" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: #111;">
+                                <button id="generate-image-btn" class="btn btn-primary">
+                                    <i class="fas fa-paint-brush"></i> Generate Brand Visual
+                                </button>
+                            </div>
+                        </div>
+                        <div id="image-actions" class="image-actions hidden">
+                            <button id="download-image-btn" class="btn btn-secondary">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                            <button id="regenerate-image-btn" class="btn btn-secondary">
+                                <i class="fas fa-redo"></i> Regenerate
+                            </button>
+                            <button id="preview-image-btn" class="btn btn-secondary">
+                                <i class="fas fa-expand"></i> Fullscreen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Fullscreen Modal -->
+    <div id="image-modal" class="modal">
+        <span class="modal-close">&times;</span>
+        <img id="modal-img" src="" alt="Fullscreen Preview">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
